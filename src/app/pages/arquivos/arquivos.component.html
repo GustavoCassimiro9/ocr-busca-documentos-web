@@ -1,0 +1,34 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">Arquivos</h1>
+
+  <input
+    #campoArquivo
+    type="file"
+    class="d-none"
+    [accept]="tiposAceitos"
+    (change)="enviarArquivo(campoArquivo)"
+  />
+  <button class="btn btn-primary" [disabled]="enviando" (click)="campoArquivo.click()">
+    {{ enviando ? 'Enviando...' : 'Enviar arquivo' }}
+  </button>
+</div>
+
+<app-filtros-arquivos
+  (termoMudou)="buscar($event)"
+  (tipoMudou)="filtrarPorTipo($event)"
+></app-filtros-arquivos>
+
+@if (resultado$ | async; as resultado) {
+  <app-tabela-arquivos
+    [arquivos]="resultado.itens"
+    (excluir)="excluirArquivo($event)"
+  ></app-tabela-arquivos>
+
+  <app-paginacao
+    [paginaAtual]="resultado.pagina"
+    [totalPaginas]="resultado.totalPaginas"
+    (mudarPagina)="mudarPagina($event)"
+  ></app-paginacao>
+} @else {
+  <p class="text-muted">Carregando...</p>
+}

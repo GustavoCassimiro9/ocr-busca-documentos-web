@@ -1,0 +1,19 @@
+@if (totalPaginas > 1) {
+  <nav aria-label="Paginação dos arquivos">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="paginaAtual === 1">
+        <button class="page-link" (click)="irPara(paginaAtual - 1)">Anterior</button>
+      </li>
+
+      @for (pagina of paginas; track pagina) {
+        <li class="page-item" [class.active]="pagina === paginaAtual">
+          <button class="page-link" (click)="irPara(pagina)">{{ pagina }}</button>
+        </li>
+      }
+
+      <li class="page-item" [class.disabled]="paginaAtual === totalPaginas">
+        <button class="page-link" (click)="irPara(paginaAtual + 1)">Próxima</button>
+      </li>
+    </ul>
+  </nav>
+}

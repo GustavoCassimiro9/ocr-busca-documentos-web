@@ -1,0 +1,52 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>Estatísticas</span>
+
+    @if (paginas.length > 0) {
+      <div class="btn-group btn-group-sm">
+        <button class="btn btn-outline-secondary" [disabled]="indiceAtual === 0" (click)="anterior()">
+          Anterior
+        </button>
+        <span class="btn btn-outline-secondary disabled">
+          Página {{ indiceAtual + 1 }} de {{ paginas.length }}
+        </span>
+        <button
+          class="btn btn-outline-secondary"
+          [disabled]="indiceAtual === paginas.length - 1"
+          (click)="proxima()"
+        >
+          Próxima
+        </button>
+      </div>
+    }
+  </div>
+
+  <div class="card-body">
+    @if (paginaAtual; as pagina) {
+      <div class="row text-center mb-3">
+        <div class="col">
+          <div class="fs-4 fw-bold">{{ pagina.totalPalavras }}</div>
+          <div class="text-muted small">palavras</div>
+        </div>
+        <div class="col">
+          <div class="fs-4 fw-bold">{{ pagina.totalLinhas }}</div>
+          <div class="text-muted small">linhas</div>
+        </div>
+      </div>
+
+      <h2 class="h6">Palavras mais frequentes</h2>
+      <ul class="list-group">
+        @for (item of pagina.palavrasFrequentes ?? []; track item.palavra) {
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ item.palavra }}</span>
+            <span class="badge bg-secondary rounded-pill">{{ item.quantidade }}</span>
+          </li>
+        } @empty {
+          <li class="list-group-item text-muted">Nenhuma palavra encontrada.</li>
+        }
+      </ul>
+    } @else {
+      <p class="text-muted mb-0">O arquivo ainda não foi processado.</p>
+    }
+  </div>
+</div>

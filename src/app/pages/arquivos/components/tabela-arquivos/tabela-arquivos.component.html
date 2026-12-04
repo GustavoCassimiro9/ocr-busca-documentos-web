@@ -1,0 +1,31 @@
+<table class="table table-hover align-middle">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Tipo</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (arquivo of arquivos; track arquivo.id) {
+      <tr>
+        <td>
+          <a [routerLink]="['/arquivos', arquivo.id]">{{ arquivo.nome }}</a>
+        </td>
+        <td class="text-uppercase">{{ arquivo.tipo }}</td>
+        <td>
+          <app-status-badge [status]="arquivo.status"></app-status-badge>
+        </td>
+        <td class="text-end">
+          <button class="btn btn-sm btn-outline-danger" (click)="excluir.emit(arquivo)">Excluir</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="4" class="text-center text-muted py-4">Nenhum arquivo encontrado.</td>
+      </tr>
+    }
+  </tbody>
+</table>

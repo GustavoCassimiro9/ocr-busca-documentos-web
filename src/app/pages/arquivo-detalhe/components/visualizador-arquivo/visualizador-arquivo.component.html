@@ -1,0 +1,11 @@
+<div class="card h-100">
+  <div class="card-header">Arquivo original</div>
+
+  <div class="card-body p-0">
+    @if (ehImagem) {
+      <img class="img-fluid w-100" [src]="url" [alt]="nome" />
+    } @else {
+      <iframe class="visualizador" [src]="urlSegura" [title]="nome"></iframe>
+    }
+  </div>
+</div>

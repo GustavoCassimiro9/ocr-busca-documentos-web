@@ -1,0 +1,20 @@
+<div class="row g-2 mb-3">
+  <div class="col-md-8">
+    <input
+      #campoBusca
+      type="search"
+      class="form-control"
+      placeholder="Buscar pelo texto do arquivo..."
+      (input)="digitar(campoBusca.value)"
+    />
+  </div>
+
+  <div class="col-md-4">
+    <select #campoTipo class="form-select" (change)="escolherTipo(campoTipo.value)">
+      <option value="">Todos os tipos</option>
+      @for (tipo of tipos; track tipo) {
+        <option [value]="tipo">{{ tipo.toUpperCase() }}</option>
+      }
+    </select>
+  </div>
+</div>
