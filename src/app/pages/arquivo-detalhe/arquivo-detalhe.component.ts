@@ -1,9 +1,10 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Observable, switchMap, tap } from 'rxjs';
+import { Observable, shareReplay, switchMap, tap } from 'rxjs';
 
 import { StatusBadgeComponent } from '../../core/components/status-badge/status-badge.component';
+import { AbaEstatistica } from '../../models/aba-estatistica.enum';
 import { ArquivoDetalhe } from '../../models/arquivo-detalhe.model';
 import { EstatisticaTotal } from '../../models/estatistica-total.model';
 import { ArquivosService } from '../../services/arquivos.service';
@@ -26,10 +27,16 @@ import { VisualizadorArquivoComponent } from './components/visualizador-arquivo/
   styleUrl: './arquivo-detalhe.component.scss',
 })
 export class ArquivoDetalheComponent {
+  readonly abas = AbaEstatistica;
+
+  abaAtiva = AbaEstatistica.ArquivoInteiro;
   indicePagina = 0;
 
   readonly arquivo$: Observable<ArquivoDetalhe> = this.route.paramMap.pipe(
-    tap(() => (this.indicePagina = 0)),
+    tap(() => {
+      this.indicePagina = 0;
+      this.abaAtiva = AbaEstatistica.ArquivoInteiro;
+    }),
     switchMap((parametros) => this.arquivosService.buscarPorId(Number(parametros.get('id')))),
   );
 
@@ -37,6 +44,7 @@ export class ArquivoDetalheComponent {
     switchMap((parametros) =>
       this.arquivosService.buscarEstatisticaTotal(Number(parametros.get('id'))),
     ),
+    shareReplay(1),
   );
 
   constructor(

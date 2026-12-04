@@ -1,21 +1,23 @@
-<a class="btn btn-outline-secondary btn-sm mb-3" routerLink="/arquivos">&larr; Voltar para a lista</a>
+<a class="btn btn-link text-decoration-none px-0 mb-2" routerLink="/arquivos">&larr; Voltar para a lista</a>
 
 @if (arquivo$ | async; as arquivo) {
-  <div class="d-flex align-items-center gap-3 mb-3">
-    <h1 class="h3 mb-0">{{ arquivo.nome }}</h1>
-    <span class="badge bg-dark text-uppercase">{{ arquivo.extensao }}</span>
-    <app-status-badge [status]="arquivo.fila?.status ?? null"></app-status-badge>
+  <div class="card mb-3">
+    <div class="card-body d-flex flex-wrap align-items-center gap-3">
+      <h1 class="h4 mb-0 text-break">{{ arquivo.nome }}</h1>
+      <span class="badge text-bg-light border text-uppercase">{{ arquivo.extensao }}</span>
+      <app-status-badge [status]="arquivo.fila?.status ?? null"></app-status-badge>
+    </div>
   </div>
 
   @if (arquivo.fila?.log) {
     <div class="alert alert-danger">
-      <strong>Erro no processamento:</strong>
+      <strong>Erro no processamento</strong>
       <pre class="mb-0 mt-2 log">{{ arquivo.fila?.log }}</pre>
     </div>
   }
 
   <div class="row g-3">
-    <div class="col-lg-6">
+    <div class="col-lg-7">
       <app-visualizador-arquivo
         [url]="urlDoArquivo(arquivo.id)"
         [mimeType]="arquivo.mimeType"
@@ -23,18 +25,49 @@
       ></app-visualizador-arquivo>
     </div>
 
-    <div class="col-lg-6">
-      @if (estatisticaTotal$ | async; as estatisticaTotal) {
-        @if (estatisticaTotal.totalPaginas > 0) {
-          <app-estatisticas-total [estatistica]="estatisticaTotal"></app-estatisticas-total>
-        }
-      }
+    <div class="col-lg-5">
+      <div class="card h-100">
+        <div class="card-header">
+          <ul class="nav nav-tabs card-header-tabs">
+            <li class="nav-item">
+              <button
+                class="nav-link"
+                [class.active]="abaAtiva === abas.ArquivoInteiro"
+                (click)="abaAtiva = abas.ArquivoInteiro"
+              >
+                Arquivo inteiro
+              </button>
+            </li>
+            @if (arquivo.detalhes.length > 1) {
+              <li class="nav-item">
+                <button
+                  class="nav-link"
+                  [class.active]="abaAtiva === abas.PorPagina"
+                  (click)="abaAtiva = abas.PorPagina"
+                >
+                  Por página
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
 
-      <app-estatisticas-pagina
-        [paginas]="arquivo.detalhes"
-        [indiceAtual]="indicePagina"
-        (mudarPagina)="mudarPagina($event)"
-      ></app-estatisticas-pagina>
+        <div class="card-body">
+          @if (arquivo.detalhes.length === 0) {
+            <p class="text-muted mb-0">O arquivo ainda não foi processado.</p>
+          } @else if (abaAtiva === abas.ArquivoInteiro) {
+            @if (estatisticaTotal$ | async; as estatisticaTotal) {
+              <app-estatisticas-total [estatistica]="estatisticaTotal"></app-estatisticas-total>
+            }
+          } @else {
+            <app-estatisticas-pagina
+              [paginas]="arquivo.detalhes"
+              [indiceAtual]="indicePagina"
+              (mudarPagina)="mudarPagina($event)"
+            ></app-estatisticas-pagina>
+          }
+        </div>
+      </div>
     </div>
   </div>
 } @else {
