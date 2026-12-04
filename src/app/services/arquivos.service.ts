@@ -7,6 +7,7 @@ import { ArquivoDetalhe } from '../models/arquivo-detalhe.model';
 import { ArquivoEnviado } from '../models/arquivo-enviado.model';
 import { ArquivoListagem } from '../models/arquivo-listagem.model';
 import { EstatisticaPagina } from '../models/estatistica-pagina.model';
+import { EstatisticaTotal } from '../models/estatistica-total.model';
 import { FiltroArquivos } from '../models/filtro-arquivos.model';
 import { Pagina } from '../models/pagina.model';
 
@@ -38,6 +39,10 @@ export class ArquivosService {
 
   buscarEstatisticas(id: number): Observable<EstatisticaPagina[]> {
     return this.http.get<EstatisticaPagina[]>(`${this.url}/${id}/estatisticas`);
+  }
+
+  buscarEstatisticaTotal(id: number): Observable<EstatisticaTotal> {
+    return this.http.get<EstatisticaTotal>(`${this.url}/${id}/estatisticas/total`);
   }
 
   urlArquivoOriginal(id: number): string {

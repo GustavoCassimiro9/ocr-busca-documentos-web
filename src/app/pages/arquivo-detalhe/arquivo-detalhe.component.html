@@ -24,6 +24,12 @@
     </div>
 
     <div class="col-lg-6">
+      @if (estatisticaTotal$ | async; as estatisticaTotal) {
+        @if (estatisticaTotal.totalPaginas > 0) {
+          <app-estatisticas-total [estatistica]="estatisticaTotal"></app-estatisticas-total>
+        }
+      }
+
       <app-estatisticas-pagina
         [paginas]="arquivo.detalhes"
         [indiceAtual]="indicePagina"

@@ -1,0 +1,32 @@
+<div class="card mb-3">
+  <div class="card-header">Estatísticas do arquivo inteiro</div>
+
+  <div class="card-body">
+    <div class="row text-center mb-3">
+      <div class="col">
+        <div class="fs-4 fw-bold">{{ estatistica.totalPaginas }}</div>
+        <div class="text-muted small">páginas</div>
+      </div>
+      <div class="col">
+        <div class="fs-4 fw-bold">{{ estatistica.totalPalavras }}</div>
+        <div class="text-muted small">palavras</div>
+      </div>
+      <div class="col">
+        <div class="fs-4 fw-bold">{{ estatistica.totalLinhas }}</div>
+        <div class="text-muted small">linhas</div>
+      </div>
+    </div>
+
+    <h2 class="h6">Palavras mais frequentes</h2>
+    <ul class="list-group">
+      @for (item of estatistica.palavrasFrequentes; track item.palavra) {
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ item.palavra }}</span>
+          <span class="badge bg-secondary rounded-pill">{{ item.quantidade }}</span>
+        </li>
+      } @empty {
+        <li class="list-group-item text-muted">Nenhuma palavra encontrada.</li>
+      }
+    </ul>
+  </div>
+</div>

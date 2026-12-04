@@ -5,8 +5,10 @@ import { Observable, switchMap, tap } from 'rxjs';
 
 import { StatusBadgeComponent } from '../../core/components/status-badge/status-badge.component';
 import { ArquivoDetalhe } from '../../models/arquivo-detalhe.model';
+import { EstatisticaTotal } from '../../models/estatistica-total.model';
 import { ArquivosService } from '../../services/arquivos.service';
 import { EstatisticasPaginaComponent } from './components/estatisticas-pagina/estatisticas-pagina.component';
+import { EstatisticasTotalComponent } from './components/estatisticas-total/estatisticas-total.component';
 import { VisualizadorArquivoComponent } from './components/visualizador-arquivo/visualizador-arquivo.component';
 
 @Component({
@@ -18,6 +20,7 @@ import { VisualizadorArquivoComponent } from './components/visualizador-arquivo/
     StatusBadgeComponent,
     VisualizadorArquivoComponent,
     EstatisticasPaginaComponent,
+    EstatisticasTotalComponent,
   ],
   templateUrl: './arquivo-detalhe.component.html',
   styleUrl: './arquivo-detalhe.component.scss',
@@ -28,6 +31,12 @@ export class ArquivoDetalheComponent {
   readonly arquivo$: Observable<ArquivoDetalhe> = this.route.paramMap.pipe(
     tap(() => (this.indicePagina = 0)),
     switchMap((parametros) => this.arquivosService.buscarPorId(Number(parametros.get('id')))),
+  );
+
+  readonly estatisticaTotal$: Observable<EstatisticaTotal> = this.route.paramMap.pipe(
+    switchMap((parametros) =>
+      this.arquivosService.buscarEstatisticaTotal(Number(parametros.get('id'))),
+    ),
   );
 
   constructor(
